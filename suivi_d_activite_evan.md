@@ -7,7 +7,15 @@
 * **15h30 - 16h00** *(0h30)* : Recherches sur les VLANs et le SDN.
 * **16h00 - 18h00** *(2h00)* : Installation de l'ISO Proxmox VE sur le serveur `.18`.
 
+## 08/12/2026
+* **Absent.**
+
 ## 09/12/2026
 * **08h00 - 09h00** *(1h00 — en binôme avec Léandre)* : Point d'étape et réorientation de l'architecture pour repartir sur de bonnes bases conformément aux objectifs de la SAÉ.
 * **09h00 - 12h00** *(3h00)* : Création des VMs imbriquées dans Proxmox VE.
 * **14h00 - 19h00** *(5h00)* : Création des VLANs, gestion du SDN et paramétrage des adresses IP statiques des VMs.
+
+## 10/12/2026
+* **08h00 - 10h00** *(2h00)* : Configuration des clusters sur Proxmox.
+* **10h00 - 11h00** *(1h00)* : Migration à chaud sous Proxmox.
+* **11h00 - 12h00** *(1h00)* : Création d'un troisième hyperviseur Proxmox.

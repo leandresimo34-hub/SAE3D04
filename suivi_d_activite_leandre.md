@@ -3,7 +3,7 @@
 ## 07/12/2026
 * **09h00 - 12h00** *(3h00)* : Création des fichiers, lecture des consignes, mise en place du planning et répartition des rôles.
 * **14h00 - 15h00** *(1h00 — en binôme avec Evan)* : Mise en place d'iDRAC.
-* **15h00 - 18h00** *(3h00)* : Installation et réglage des disques durs avec Windows Server sur le serveur `.17`.
+* **15h00 - 18h00** *(3h00)* : Installation et réglage des disques dur avec Windows Server sur le serveur `.17`.
 
 ## 08/12/2026
 * **08h00 - 11h00** *(3h00)* : Installation d'une VM Debian et d'une VM Windows 10 sur chaque hyperviseur et vérification de la virtualisation imbriquée des VMs.
@@ -22,3 +22,8 @@
 * **09h00 - 12h00** *(3h00)* : Création des VMs imbriquées dans Hyper-V.
 * **14h00 - 15h00** *(1h00)* : Fin de configuration de l'ensemble des VMs sur Hyper-V.
 * **15h00 - 18h15** *(3h15)* : Configuration des hyperviseurs imbriqués sous **Hyper-V** (mise en place des VLANs, Active Directory, stockage partagé et migration à chaud).
+
+## 10/12/2026
+* **08h00 - 09h00** *(1h00)* : Mise en place du dépôt GitHub.
+* **09h00 - 09h30** *(0h30)* : Transfert des images et commandes du Discord vers GitHub et mise en place d'un bot Discord permettant de récupérer les salons directement en Markdown.
+* **09h30 - 12h00** *(2h30)* : Mise en place des clusters sur Hyper-V.
