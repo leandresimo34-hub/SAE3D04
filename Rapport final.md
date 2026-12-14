@@ -365,4 +365,216 @@ Ensuite on peut créer des rôles dans le gestion des rôles avec ordinateur vir
 ![image.png](images/1580522476264493180_0_image.png)
 
 > **Commentaire technique :** Installation de la fonctionnalité de clustering de basculement sous Windows Server / Hyper-V, validation de la liaison entre les deux nœuds et configuration des rôles *Ordinateur virtuel* pour assurer la Haute Disponibilité des VMs.
-```[cite: 4, 5]
+
+---
+
+## Jour 5 — 14/12/2026 : Tests de Haute Disponibilité, stockage partagé NFS, sauvegardes automatiques et SDN
+
+### 5.1 Piste A — Hyper-V : Validation de la HA, sauvegardes Windows Server et déploiement SDN
+
+#### Manywordz402 — 14/12/2026 à 08:42 — 08:45
+Drainage des rôles de hyper1 vers hyper2 :
+
+![image.png](images/1581939472243892335_0_image.png)
+
+![image.png](images/1581939527470284901_0_image.png)
+
+![image.png](images/1581939564832890980_0_image.png)
+
+![image.png](images/1581939611293323264_0_image.png)
+
+![image.png](images/1581939652259217520_0_image.png)
+
+![image.png](images/1581939894350119022_0_image.png)
+
+![image.png](images/1581939966961909801_0_image.png)
+
+![image.png](images/1581940008619741264_0_image.png)
+
+![image.png](images/1581940228631957575_0_image.png)
+
+> **Commentaire technique :** Test de bascule planifiée (*Drain Roles*) des machines virtuelles de `HYPER1` vers `HYPER2` dans le Gestionnaire du cluster de basculement.
+
+---
+
+#### Manywordz402 — 14/12/2026 à 08:49 — 09:02
+Réduire le délai d'isolation de 240 secondes à 15 secondes en powershell
+
+```powershell
+Get-ClusterResource | Where-Object {$_.ResourceType -like "*Witness*"}
+(Get-Cluster).ResiliencyDefaultPeriod = 15
+```
+
+(CEST DEUX COMMANDES DIFFERENTES)
+
+Simulation de panne electrique :
+
+![image.png](images/1581944072447201370_0_image.png)
+
+![image.png](images/1581944112641212517_0_image.png)
+
+![image.png](images/1581944199258050634_0_image.png)
+
+![image.png](images/1581944344514928681_0_image.png)
+
+![image.png](images/1581944407178084412_0_image.png)
+
+> **Commentaire technique :** Vérification du témoin de quorum, réduction du délai d'isolation du cluster (`ResiliencyDefaultPeriod`) de 240 s à 15 s et validation du redémarrage automatique des VMs sur `HYPER2` lors d'une coupure brutale de `HYPER1`.
+
+---
+
+#### Manywordz402 — 14/12/2026 à 09:20 — 09:38
+Mise en place de backup automatique sur hyper v :
+
+Installation sur chaque hyperviseur du système de backup windows server dans le powershell avec cette commande : 
+
+```powershell
+Install-WindowsFeature Windows-Server-Backup
+```
+
+appuyer sur windows r et mettre ceci : wbadmin.msc
+
+![Capture_decran_2026-12-14_092456.png](images/1581953468321759297_0_Capture_decran_2026-12-14_092456.png)
+
+![Capture_decran_2026-12-14_092518.png](images/1581953468321759297_1_Capture_decran_2026-12-14_092518.png)
+
+![Capture_decran_2026-12-14_092643.png](images/1581953468321759297_2_Capture_decran_2026-12-14_092643.png)
+
+![Capture_decran_2026-12-14_092710.png](images/1581953468321759297_3_Capture_decran_2026-12-14_092710.png)
+
+![Capture_decran_2026-12-14_093025.png](images/1581953468321759297_4_Capture_decran_2026-12-14_093025.png)
+
+> **Commentaire technique :** Installation de la fonctionnalité *Sauvegarde Windows Server* (`Windows-Server-Backup`), planification des sauvegardes automatiques via `wbadmin.msc` et validation par restauration d'une VM de test.
+
+---
+
+#### Manywordz402 — 14/12/2026 à 14:37 — 15:00
+SDN HyperV :
+
+![image.png](images/1582028645587877978_0_image.png)
+
+![image.png](images/1582034163257843712_0_image.png)
+
+```powershell
+# ==============================================================================
+# 1. SUR NC01 — Jonction au domaine sae.local et ouverture du Ping
+# ==============================================================================
+Add-Computer -DomainName "sae.local" -NewName "NC01" -Credential "SAE\Administrator" -Restart
+
+# -> Exécuter la ligne suivante APRÈS le redémarrage de NC01 :
+New-NetFirewallRule -DisplayName "Ping ICMPv4" -Direction Inbound -Protocol ICMPv4 -IcmpType 8 -Action Allow
+
+
+# ==============================================================================
+# 2. SUR LE CONTRÔLEUR DE DOMAINE (10.202.175.19) — Groupes AD & SPN Kerberos
+# ==============================================================================
+New-ADGroup -Name "NC_Management" -GroupScope Global -GroupCategory Security
+New-ADGroup -Name "NC_Clients" -GroupScope Global -GroupCategory Security
+
+Add-ADGroupMember -Identity "NC_Management" -Members "Administrator"
+Add-ADGroupMember -Identity "NC_Clients" -Members "Administrator","HYPER1$","HYPER2$","NC01$"
+
+setspn -S HTTP/NC01.sae.local NC01
+
+
+# ==============================================================================
+# 3. SUR NC01 — Rôle SDN, Certificat SSL & Déploiement Network Controller
+# ==============================================================================
+Install-WindowsFeature -Name NetworkController -IncludeManagementTools
+
+$Cert = New-SelfSignedCertificate -Subject "CN=NC01.sae.local" -DnsName "NC01.sae.local","NC01" -KeyExportPolicy Exportable -KeySpec KeyExchange -KeyLength 2048 -CertStoreLocation "Cert:\LocalMachine\My"
+Export-Certificate -Cert $Cert -FilePath "C:\NC01.cer"
+Import-Certificate -FilePath "C:\NC01.cer" -CertStoreLocation "Cert:\LocalMachine\Root"
+
+$Node = New-NetworkControllerNodeObject -Name "NC01" -Server "NC01.sae.local" -FaultDomain "fd:/NC01" -RestInterface "Ethernet"
+Install-NetworkControllerCluster -Node @($Node) -ClusterAuthentication Kerberos -ManagementSecurityGroup "SAE\NC_Management"
+Install-NetworkController -Node @($Node) -ClientAuthentication Kerberos -ClientSecurityGroup "SAE\NC_Clients" -ServerCertificate $Cert -RestName "NC01.sae.local"
+
+
+# ==============================================================================
+# 4. VÉRIFICATION & TEST DE L'API REST HTTPS
+# ==============================================================================
+# -> Sur NC01 : contrôler l'état du cluster et du service SDN
+Get-NetworkControllerCluster
+Get-NetworkController
+
+# -> Sur le serveur physique (10.202.175.19) ou HYPER1 : approuver le certificat et tester l'API
+Import-Certificate -FilePath "\\NC01\C$\NC01.cer" -CertStoreLocation "Cert:\LocalMachine\Root"
+Invoke-RestMethod -Uri "[https://NC01.sae.local/networking/v1/logicalNetworks](https://NC01.sae.local/networking/v1/logicalNetworks)" -UseDefaultCredentials
+```
+
+> **Commentaire technique :** Déploiement du contrôleur réseau SDN Microsoft (`Network Controller` sur `NC01` avec groupes AD, SPN Kerberos, certificat SSL et API REST HTTPS), suivi de l'abandon de l'encapsulation complète sur les hôtes Hyper-V en raison de la complexité de mise en œuvre en laboratoire par rapport au SDN natif de Proxmox.
+
+---
+
+### 5.2 Piste B — Proxmox VE : Stockage partagé NFS, Haute Disponibilité et sauvegardes automatiques
+
+#### ayrox — 14/12/2026 à 11:56
+Création d’une vm de test
+
+![IMG_7609.jpg](images/1581988151088386048_0_IMG_7609.jpg)
+
+> **Commentaire technique :** Déploiement d'une machine virtuelle de test supplémentaire sur le 3ᵉ hyperviseur du cluster Proxmox.
+
+---
+
+#### ayrox — 14/12/2026 à 14:49 — 15:17
+Création d’un stockage partagé NFS
+
+![IMG_7627.jpg](images/1582031765261000755_0_IMG_7627.jpg)
+
+![IMG_7619.jpg](images/1582031765261000755_1_IMG_7619.jpg)
+
+![IMG_7620.jpg](images/1582031765261000755_2_IMG_7620.jpg)
+
+![IMG_7621.jpg](images/1582031765261000755_3_IMG_7621.jpg)
+
+![IMG_7622.jpg](images/1582031765261000755_4_IMG_7622.jpg)
+
+Vérification que tous les hyperviseur enfant on accès au serveur NFS
+
+![IMG_7623.jpg](images/1582031814028034119_0_IMG_7623.jpg)
+
+![IMG_7624.jpg](images/1582031814028034119_1_IMG_7624.jpg)
+
+![IMG_7625.jpg](images/1582031814028034119_2_IMG_7625.jpg)
+
+Insertion d’un serveur de stockage partagé dans le cluster
+
+![IMG_7626.jpg](images/1582031925047074847_0_IMG_7626.jpg)
+
+Validation du serveur de stockage partagé NFS
+
+![IMG_7628.jpg](images/1582032369337245768_0_IMG_7628.jpg)
+
+Transfert de chaque Hard disk vers le serveur NFS pour migration à chaud et HA
+
+![IMG_7629.jpg](images/1582035762852003982_0_IMG_7629.jpg)
+
+![IMG_7630.jpg](images/1582035762852003982_1_IMG_7630.jpg)
+
+![IMG_7631.jpg](images/1582035762852003982_2_IMG_7631.jpg)
+
+Application de chaque VMs au HA
+
+![IMG_7632.jpg](images/1582038906805817517_0_IMG_7632.jpg)
+
+> **Commentaire technique :** Déploiement d'un serveur de stockage partagé NFS, montage au niveau `Datacenter > Storage`, migration à chaud des disques virtuels de toutes les VMs vers le partage NFS et activation de la Haute Disponibilité (`Datacenter > HA`) sur l'ensemble des VMs du cluster.
+
+---
+
+#### ayrox — 14/12/2026 à 16:41 — 17:15
+Preuve du fonctionnement en vidéo sur le tel de Evan
+
+Création d’un serveur NFS de backup comme précédemment voir screen précédent si besoin.
+
+![IMG_7635.jpg](images/1582068441127461045_0_IMG_7635.jpg)
+
+Création du système de backup et application sur les VMs. Ajout d’un limite de 2jour de backup max.
+Preuve en vidéo sur téléphone de Evan
+
+![IMG_7636.jpg](images/1582068643590701097_0_IMG_7636.jpg)
+
+![IMG_7639.jpg](images/1582068643590701097_1_IMG_7639.jpg)
+
+> **Commentaire technique :** Validation vidéo de la Haute Disponibilité Proxmox, ajout d'un second stockage NFS dédié aux sauvegardes et configuration d'une tâche de sauvegarde automatique centralisée avec rétention limitée à 2 jours.
