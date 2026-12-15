@@ -578,3 +578,99 @@ Preuve en vidéo sur téléphone de Evan
 ![IMG_7639.jpg](images/1582068643590701097_1_IMG_7639.jpg)
 
 > **Commentaire technique :** Validation vidéo de la Haute Disponibilité Proxmox, ajout d'un second stockage NFS dédié aux sauvegardes et configuration d'une tâche de sauvegarde automatique centralisée avec rétention limitée à 2 jours.
+
+---
+
+## Jour 6 — 15/12/2026 : Segmentation VLAN (Hyper-V), services d'infrastructure (DNS, DHCP) et pare-feu OPNsense (Proxmox VE)
+
+### 6.1 Piste A — Hyper-V : Segmentation VLAN (Trunk) et déploiement des services DNS et DHCP
+
+#### Manywordz402 — 15/12/2026 à 09:56 — 13:56
+VLAN sur hyperv :
+
+![image.png](images/1582320433179664434_0_image.png)
+
+Créations d'un switch virtuel entre deux VLAN. Adresse IP fixe VM. Isolation avec VLAN ID et switch trunk créer entre les deux hyperviseurs imbriqué permettant la communication des petites VM de même VLAN entre elles
+
+> **Commentaire technique :** Configuration de la segmentation VLAN sous Hyper-V (attribution d'un `VLAN ID` sur les cartes réseau des VMs invitées, adressage IP statique et mise en place d'un commutateur virtuel en mode *Trunk* entre les deux hyperviseurs imbriqués pour assurer le cloisonnement et la communication inter-hôtes par VLAN).
+
+---
+
+#### Manywordz402 — 15/12/2026 à 14:57
+DNS sur hyperV :
+
+![image.png](images/1582396121714528279_0_image.png)
+
+![image.png](images/1582396162210791555_0_image.png)
+
+![image.png](images/1582396193210896444_0_image.png)
+
+> **Commentaire technique :** Déploiement et paramétrage du service DNS au sein de l'environnement Hyper-V.
+
+---
+
+#### Manywordz402 — 15/12/2026 à 15:31 — 15:32
+DHCP sur HyperV:
+
+![image.png](images/1582404696344109177_0_image.png)
+
+![image.png](images/1582404913374171296_0_image.png)
+
+> **Commentaire technique :** Installation et configuration du rôle DHCP sous Hyper-V afin d'automatiser la distribution des configurations IP aux machines virtuelles.
+
+---
+
+### 6.2 Piste B — Proxmox VE : Déploiement des services DHCP, DNS et pare-feu/routeur OPNsense
+
+#### ayrox — 15/12/2026 à 14:28
+Création d’une VM pour le futur DHCP
+
+![IMG_7642.jpg](images/1582388833083727943_0_IMG_7642.jpg)
+
+![IMG_7643.jpg](images/1582388833083727943_1_IMG_7643.jpg)
+
+![IMG_7644.jpg](images/1582388833083727943_2_IMG_7644.jpg)
+
+> **Commentaire technique :** Création et préparation d'une machine virtuelle dédiée au service DHCP sur l'infrastructure Proxmox VE.
+
+---
+
+#### ayrox — 15/12/2026 à 14:28
+Création d’une vm et configuration du DNS sur la VM
+
+![IMG_7646.jpg](images/1582389004249202819_0_IMG_7646.jpg)
+
+![IMG_7647.jpg](images/1582389004249202819_1_IMG_7647.jpg)
+
+![IMG_7648.jpg](images/1582389004249202819_2_IMG_7648.jpg)
+
+![IMG_7649.jpg](images/1582389004249202819_3_IMG_7649.jpg)
+
+![IMG_7651.jpg](images/1582389004249202819_4_IMG_7651.jpg)
+
+> **Commentaire technique :** Déploiement d'une machine virtuelle dédiée et configuration du serveur DNS au sein du cluster Proxmox VE.
+
+---
+
+#### ayrox — 15/12/2026 à 14:29 — 17:46
+Création d’une VM OPNsense pour pouvoir accéder à son interface web
+
+![IMG_7652.jpg](images/1582389254255022232_0_IMG_7652.jpg)
+
+![IMG_7653.jpg](images/1582389254255022232_1_IMG_7653.jpg)
+
+![IMG_7654.jpg](images/1582389254255022232_2_IMG_7654.jpg)
+
+![IMG_7655.jpg](images/1582389254255022232_3_IMG_7655.jpg)
+
+![IMG_7656.jpg](images/1582389254255022232_4_IMG_7656.jpg)
+
+Configuration OPNsense
+
+![IMG_7657.jpg](images/1582438704683946126_0_IMG_7657.jpg)
+
+![IMG_7658.jpg](images/1582438704683946126_1_IMG_7658.jpg)
+
+![IMG_7659.jpg](images/1582438704683946126_2_IMG_7659.jpg)
+
+> **Commentaire technique :** Déploiement d'une machine virtuelle pare-feu/routeur **OPNsense** sur Proxmox VE, activation de l'accès à son interface d'administration web et configuration réseau initiale pour superviser et filtrer les flux entre segments.
