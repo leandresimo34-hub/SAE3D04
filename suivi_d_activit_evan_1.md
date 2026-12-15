@@ -44,9 +44,8 @@
 
 ## 15/12/2026
 
-- **09h30 - 10h30** *(1h00)* : Création d'un serveur DNS dans le nœud `pve2`.
+- **09h30 - 10h30** *(1h00)* : Création d'un serveur DNS dans le nœud l'hyperviseur 2.
 
-- **14h00 - 17h00** *(3h00)* : Configuration d'OPNsense.
+- **14h00 - 17h00** *(3h00)* : Configuration de OPNsense.
 
 - **17h00 - 18h00** *(1h00)* : Commencement de la configuration d'une VM routeur.
-```[cite: 3]
