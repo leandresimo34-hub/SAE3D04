@@ -171,3 +171,118 @@ Evan : 11h-12h : Création d'un troisième Hyperviseur Proxmox
 
 ---
 
+### Manywordz402 — 14/12/2026 à 08:16
+
+14/12/2026
+
+---
+
+### ayrox — 14/12/2026 à 08:17
+
+Evan : 8h-9h : Configuration des VM de l'Hyperviseur 3
+
+---
+
+### Manywordz402 — 14/12/2026 à 08:17
+
+Léandre : 8h-8h37 : Termine de configurer la haute disponibilité sur l'hyperviseur imbriqué n2
+
+---
+
+### Manywordz402 — 14/12/2026 à 08:37
+
+Léandre : 8h37-9h15 : Test finaux de hautes disponibilités (migration dynamique (si on choisit et si un hyperviseurs crash si ça change automatiquement))
+
+---
+
+### ayrox — 14/12/2026 à 09:15
+
+Evan : 9h-12h : Stockage partagé & migration à chaud via serveur NFS
+
+---
+
+### Manywordz402 — 14/12/2026 à 09:19
+
+Léandre : 9h15-11h30: Mise en place des backup automatique sur chaque hyperviseur avec les sauvegardes windows server
+
+---
+
+### Manywordz402 — 14/12/2026 à 11:27
+
+Léandre : 11h30-12h : Mise en place du SDN
+
+---
+
+### Manywordz402 — 14/12/2026 à 13:58
+
+Léandre : 14h-17h: Mise en place du SDN
+
+---
+
+### ayrox — 14/12/2026 à 14:13
+
+Evan : 14h-16 : Mise en place de l'ensemble des disques dur des VMs sur le stockage partagée.
+
+---
+
+### ayrox — 14/12/2026 à 16:42
+
+Evan : 16h30-17h : Création d'un serveur NFS pour enregistrer des backup automatiques des VMs
+
+---
+
+### Manywordz402 — 14/12/2026 à 17:16
+
+Léandre : 17h-18h: Abandon SDN (trop compliqué sur HyperV), réparation des dégats sur l'infra suite au manip pour le SDN
+
+---
+
+### ayrox — 15/12/2026 à 09:39
+
+Mardi 15 Decembre :
+Evan : 9h30-10h30 : Création d'un serveur DNS dans le pve2
+
+---
+
+### Manywordz402 — 15/12/2026 à 09:52
+
+Léandre : 9h30 - 9h50 : Régle problème d'infra (plus de ping passait dans les vlan)
+
+---
+
+### Manywordz402 — 15/12/2026 à 13:50
+
+Léandre: 9h50 - 12h : Mise en place des VLAN
+
+---
+
+### Manywordz402 — 15/12/2026 à 13:51
+
+Léandre : 13h50 - 14h30: Suite mise en place des VLAN
+
+---
+
+### ayrox — 15/12/2026 à 13:58
+
+Evan : 14h-17h : configuration OPNsense
+
+---
+
+### Manywordz402 — 15/12/2026 à 14:29
+
+Léandre : 14h30 - 15h: Mise en place du DNS sur l'active directory
+
+---
+
+### Manywordz402 — 15/12/2026 à 15:29
+
+Léandre : 15h-17h42 : Mise en place du DHCP sur un vlan (vlan 10 sur hyperV)
+
+---
+
+### ayrox — 15/12/2026 à 17:41
+
+Evan : 17h-18h : commencement de configuration d'une VM routeur
+
+---
+
