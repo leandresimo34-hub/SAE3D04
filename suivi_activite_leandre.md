@@ -49,7 +49,7 @@
 * **14h00 - 16h46** *(2h46)* : Finalisation des tests de l'annuaire et remplissage de la grille de comparaison pour Hyper-V.
 * **16h46 - 18h00** *(1h14)* : Rédaction du rapport.
 
-## 17/12/2026
+## 18/12/2026
 * **08h00 - 12h00** *(4h00)* : Rédaction du rapport.
 * **14h00 - 18h00** *(4h00)* : Rédaction et finalisation du rapport.
 
