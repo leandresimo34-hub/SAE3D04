@@ -37,7 +37,7 @@
 * **14h00 - 15h30** *(1h30)* : Mise en place de l'annuaire LDAP et tests associés.
 * **16h00 - 18h00** *(2h00)* : Rédaction du rapport final.
 
-## 17/12/2026
+## 18/12/2026
 * **08h00 - 12h00** *(4h00)* : Rédaction du rapport final.
 * **14h00 - 18h00** *(4h00)* : Rédaction et finalisation du rapport final.
 
