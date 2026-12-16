@@ -8,7 +8,7 @@
 
 ### Manywordz402 — 07/12/2026 à 09:35
 
-Léandre : 9h-12h : Créations des fichiers, lecture des consignes, mise en place du planning, discutions sur qui va faire quoi
+Léandre et Evan : 9h-12h : Créations des fichiers, lecture des consignes, mise en place du planning, discutions sur qui va faire quoi
 
 ---
 
@@ -340,33 +340,33 @@ Evan : 16h-18h : Rapport final
 
 ---
 
-### Manywordz402 — 17/12/2026 à 8h
+### Manywordz402 — 18/12/2026 à 8h
 
-17/12/2026
+18/12/2026
 
 ---
 
-### Manywordz402 — 17/12/2026 à 8h
+### Manywordz402 — 18/12/2026 à 8h
 
 Léandre : 8h - 12h : Rapport
 
 ---
 
-### ayrox — 17/12/2026 à 8h
+### ayrox — 18/12/2026 à 8h
 
 Evan : 8h-12h : Rapport final
 
 ---
 
-### Manywordz402 — 17/12/2026 à 14h
+### Manywordz402 — 18/12/2026 à 14h
 
 Léandre : 14h-18h : Rapport
 
 ---
 
-### ayrox — 17/12/2026 à 14h
+### ayrox — 18/12/2026 à 14h
 
-Evan 14h-18h : Rapport final
+Evan : 14h-18h : Rapport final
 
 ---
 
