@@ -674,3 +674,110 @@ Configuration OPNsense
 ![IMG_7659.jpg](images/1582438704683946126_2_IMG_7659.jpg)
 
 > **Commentaire technique :** Déploiement d'une machine virtuelle pare-feu/routeur **OPNsense** sur Proxmox VE, activation de l'accès à son interface d'administration web et configuration réseau initiale pour superviser et filtrer les flux entre segments.
+
+---
+
+## Jour 7 — 16/12/2026 : Pare-feu/NAT inter-VLAN, redondance OPNsense, validation DHCP et annuaires (AD / LDAP)
+
+### 7.1 Piste A — Hyper-V : Filtrage pare-feu/NAT et déploiement de l'annuaire Active Directory (VLAN 10)
+
+#### Manywordz402 — 16/12/2026 à 09:18
+Configuration des vlan et Firewall et nat
+
+![IMG_0067.jpg](images/1582673294711328819_0_IMG_0067.jpg)
+
+![IMG_0068.jpg](images/1582673294711328819_1_IMG_0068.jpg)
+
+![IMG_0069.jpg](images/1582673294711328819_2_IMG_0069.jpg)
+
+![IMG_0070.jpg](images/1582673294711328819_3_IMG_0070.jpg)
+
+> **Commentaire technique :** Paramétrage du routage entre VLANs, des règles de filtrage pare-feu et de la traduction d'adresses (NAT) pour encadrer les flux réseau au sein de l'infrastructure Hyper-V.
+
+---
+
+#### Manywordz402 — 16/12/2026 à 11:37 — 15:26
+Pour créer un annuaire faut juste créer un autre hyperv dans un des hyper viseur et refaire un AD
+
+sauf que cet hyperviseur reste dans un vlan
+
+dans notre cas le 10
+
+Capture d’écran fonctionnalité ad avec annuaire
+
+![IMG_0071.jpg](images/1582765697828790416_0_IMG_0071.jpg)
+
+On voit le pc connecté est bien sûr l’interface de gestion de l’active directory
+
+> **Commentaire technique :** Déploiement d'un contrôleur de domaine Active Directory isolé au sein du **VLAN 10** et validation de l'annuaire par la jonction et l'affichage d'un poste client dans la console d'administration Active Directory.
+
+---
+
+### 7.2 Piste B — Proxmox VE : Routage, redondance OPNsense, DHCP et annuaire LDAP
+
+#### ayrox — 16/12/2026 à 11:12
+Config du routeur et test de ping
+
+![IMG_7666.jpg](images/1582701854507270196_0_IMG_7666.jpg)
+
+![IMG_7667.jpg](images/1582701854507270196_1_IMG_7667.jpg)
+
+![IMG_7669.jpg](images/1582701854507270196_2_IMG_7669.jpg)
+
+![IMG_7673.jpg](images/1582701854507270196_3_IMG_7673.jpg)
+
+![IMG_7674.jpg](images/1582701854507270196_4_IMG_7674.jpg)
+
+![IMG_7675.jpg](images/1582701854507270196_5_IMG_7675.jpg)
+
+![IMG_7676.jpg](images/1582701854507270196_6_IMG_7676.jpg)
+
+Config de OPNsense pour de la redondance si le routeur lache ou autre
+
+![IMG_7677.jpg](images/1582701931237875734_0_IMG_7677.jpg)
+
+![IMG_7678.jpg](images/1582701931237875734_1_IMG_7678.jpg)
+
+> **Commentaire technique :** Finalisation du routage inter-VLAN avec validation par tests `ping` et mise en place de la haute disponibilité/redondance sur **OPNsense** afin d'assurer la continuité du routage en cas de défaillance du routeur principal.
+
+---
+
+#### ayrox — 16/12/2026 à 11:42
+Config du DHCP est test sur une machine
+
+![IMG_7681.jpg](images/1582709582764183683_0_IMG_7681.jpg)
+
+![IMG_7682.jpg](images/1582709582764183683_1_IMG_7682.jpg)
+
+![IMG_7683.jpg](images/1582709582764183683_2_IMG_7683.jpg)
+
+![IMG_7684.jpg](images/1582709582764183683_3_IMG_7684.jpg)
+
+![IMG_7685.jpg](images/1582709582764183683_4_IMG_7685.jpg)
+
+> **Commentaire technique :** Configuration de l'étendue DHCP et validation de la distribution automatique d'adresse IP sur une machine cliente.
+
+---
+
+#### ayrox — 16/12/2026 à 14:22 — 14:46
+Création annuaire ldap
+
+![IMG_7686.jpg](images/1582749847084073172_0_IMG_7686.jpg)
+
+![IMG_7687.jpg](images/1582749847084073172_1_IMG_7687.jpg)
+
+![IMG_7688.jpg](images/1582749847084073172_2_IMG_7688.jpg)
+
+![IMG_7689.jpg](images/1582749847084073172_3_IMG_7689.jpg)
+
+Configuration annuaire côté client test avec jdupont
+
+![IMG_7690.jpg](images/1582755865721831565_0_IMG_7690.jpg)
+
+![IMG_7691.jpg](images/1582755865721831565_1_IMG_7691.jpg)
+
+![IMG_7692.jpg](images/1582755865721831565_2_IMG_7692.jpg)
+
+![IMG_7693.jpg](images/1582755865721831565_3_IMG_7693.jpg)
+
+> **Commentaire technique :** Déploiement et paramétrage d'un serveur d'annuaire **LDAP** sous Proxmox VE, suivis de la configuration de l'authentification côté client et de la validation avec le compte utilisateur `jdupont`.
