@@ -1,6 +1,7 @@
 # Journal d'activité — Evan (SAÉ 3D04)
 
 ## 07/12/2026
+* **09h00 - 12h00** *(3h00)* : Création des fichiers, lecture des consignes, mise en place du planning et répartition des rôles.
 * **10h00 - 11h00** *(1h00)* : Étude des outils d'administration hors-bande (iLO / iDRAC), comparaison des différences, choix de la solution adaptée et documentation sur l'installation.
 * **14h00 - 15h00** *(1h00 — en binôme avec Léandre)* : Mise en place d'iDRAC.
 * **15h00 - 15h30** *(0h30)* : Création de la grille de comparaison de base pour l'évaluation des hyperviseurs.
