@@ -286,3 +286,87 @@ Evan : 17h-18h : commencement de configuration d'une VM routeur
 
 ---
 
+### Manywordz402 — 16/12/2026 à 08:28
+
+16/12/26:
+
+---
+
+### Manywordz402 — 16/12/2026 à 08:28
+
+Léandre : 8h-9h30: Configuration du parefeu
+
+---
+
+### ayrox — 16/12/2026 à 08:53
+
+Evan : 8h-10h : adressage propre
+
+---
+
+### Manywordz402 — 16/12/2026 à 09:29
+
+Léandre : 9h30-12h : Création de l'annuaire
+
+---
+
+### ayrox — 16/12/2026 à 11:04
+
+Evan : 11h-12h : config DHCP
+
+---
+
+### Manywordz402 — 16/12/2026 à 14:03
+
+Léandre : 14h-16h46 : FInalisation test annuaire et remplissage grille comparaison hyper V
+
+---
+
+### ayrox — 16/12/2026 à 14:27
+
+Evan : 14h-15h30 : annuaire Ldap et test
+
+---
+
+### Manywordz402 — 16/12/2026 à 16:46
+
+Léandre : 16h46 - 18h : Rapport
+
+---
+
+### ayrox — 16/12/2026 à 16:46
+
+Evan : 16h-18h : Rapport final
+
+---
+
+### Manywordz402 — 17/12/2026 à 8h
+
+17/12/2026
+
+---
+
+### Manywordz402 — 17/12/2026 à 8h
+
+Léandre : 8h - 12h : Rapport
+
+---
+
+### ayrox — 17/12/2026 à 8h
+
+Evan : 8h-12h : Rapport final
+
+---
+
+### Manywordz402 — 17/12/2026 à 14h
+
+Léandre : 14h-18h : Rapport
+
+---
+
+### ayrox — 17/12/2026 à 14h
+
+Evan 14h-18h : Rapport final
+
+---
+
